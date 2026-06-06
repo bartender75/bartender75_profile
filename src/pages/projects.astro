@@ -1,0 +1,291 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+
+const pageTitle = "作品介紹";
+---
+
+<Layout
+  title={`${pageTitle} | ${config.site.title}`}
+  description="李金武的 AI 應用工程作品集 — 阿波羅電力企業 AI 平台、Teams 助理、多系統整合、資安自動化"
+>
+  <Header />
+  <main id="main-content" class="app-layout">
+    <!-- ============ Intro ============ -->
+    <section id="intro" class="border-border border-b pt-8 pb-8">
+      <p class="text-accent mb-3 font-mono text-sm tracking-wide">
+        Selected Work · AI Application & Forward Deployed
+      </p>
+      <h1 class="my-2 text-3xl font-bold sm:text-4xl">作品介紹</h1>
+      <p class="mt-3 leading-relaxed">
+        以下是我在阿波羅電力（DigiEnergy）負責的 AI 應用與企業內部系統。
+        所有專案均為 <strong>企業內部生產系統</strong>，由公司同仁實際使用。
+      </p>
+      <p class="text-muted-foreground mt-2 text-sm">
+        多數 repo 為公司資產（private），無法提供原始碼連結；以下說明聚焦於我的角色與技術選擇。
+      </p>
+    </section>
+
+    <!-- ============ 主要作品 ============ -->
+    <section id="main-projects" class="border-border border-b pt-10 pb-10">
+      <h2 class="text-2xl font-semibold tracking-wide">主要作品</h2>
+      <p class="text-muted-foreground mt-2 text-sm">企業內部正式上線、長期維運的系統。</p>
+
+      <!-- 1. 阿波羅 AI 一體機 -->
+      <article class="border-border bg-card mt-6 rounded-lg border p-6">
+        <div class="flex items-baseline justify-between gap-3">
+          <h3 class="text-xl font-semibold">
+            阿波羅 AI 一體機
+            <span class="text-muted-foreground text-base font-normal">
+              （群聯 AI 主機合作）
+            </span>
+          </h3>
+          <span
+            class="bg-accent/10 text-accent shrink-0 rounded-full px-2 py-0.5 font-mono text-xs"
+          >
+            合作推廣
+          </span>
+        </div>
+        <p class="mt-3 leading-relaxed">
+          阿波羅電力與 <strong>群聯（Phison）AI 主機</strong> 合作推出的 turn-key
+          企業 AI 解決方案：搭群聯硬體 + 我們的軟體 stack
+          ，整套交付給合作企業。
+        </p>
+        <ul class="mt-3 list-disc space-y-1 ps-5 text-sm leading-relaxed">
+          <li>企業知識助理（GPT OSS 20B）— 內部 SOP、政策、規章問答</li>
+          <li>企業客服助理 — 多輪對話、客服流程自動化</li>
+          <li>會議助理 — 錄音轉文字、摘要、行動項目擷取</li>
+          <li>圖片辨識系統 — VLM 視覺問答</li>
+          <li>後端管理介面 — 模型管理、對話紀錄、使用者權限、系統監控</li>
+        </ul>
+        <p class="text-muted-foreground mt-3 font-mono text-xs">
+          Python · FastAPI · React · Docker · GPT OSS 20B
+        </p>
+      </article>
+
+      <!-- 2. 阿波羅企業 App -->
+      <article class="border-border bg-card mt-5 rounded-lg border p-6">
+        <h3 class="text-xl font-semibold">
+          阿波羅企業 App
+          <span class="text-muted-foreground text-base font-normal">（iOS + Android）</span>
+        </h3>
+        <p class="mt-3 leading-relaxed">
+          公司同仁每天在用的企業 AI App，從 GPU 模型部署、後端管理層、到
+          iOS / Android 雙端用戶端，<strong>一人完成全 stack</strong>。
+        </p>
+
+        <div class="mt-4 space-y-3 text-sm leading-relaxed">
+          <div class="border-border border-s-2 ps-3">
+            <p class="font-semibold">ai-allinone-8car · 8 卡 GPU LLM 大腦</p>
+            <p class="text-muted-foreground mt-1">
+              自建推理後端，對外提供 :2025 API。模型：Qwen3.5 / Qwen3-VL（圖像）/
+              Faster-Whisper（語音）/ bge-m3（向量）。8 × RTX A6000 / 1 TB RAM。
+            </p>
+          </div>
+          <div class="border-border border-s-2 ps-3">
+            <p class="font-semibold">apollo_app · 管理層</p>
+            <p class="text-muted-foreground mt-1">
+              企業帳號、打卡、業務流程的中介層，介接 8 卡機與用戶端 App。
+            </p>
+          </div>
+          <div class="border-border border-s-2 ps-3">
+            <p class="font-semibold">ai_allinone_swift · iOS 用戶端</p>
+            <p class="text-muted-foreground mt-1">
+              SwiftUI + M365 SSO，6 大模組：企業知識、客服、會議錄音轉寫、名片
+              OCR、員工打卡（地理圍欄）、AI 記事本。會議大檔分段背景上傳；
+              語音採本機 SFSpeechRecognizer（<strong>Edge AI，不上雲</strong>）。
+            </p>
+          </div>
+          <div class="border-border border-s-2 ps-3">
+            <p class="font-semibold">ai_allinone_app · Android 用戶端</p>
+            <p class="text-muted-foreground mt-1">Flutter 版,介面與 iOS 對齊。</p>
+          </div>
+        </div>
+        <p class="text-muted-foreground mt-4 font-mono text-xs">
+          Swift · SwiftUI · Flutter · Dart · FastAPI · Ollama · Qwen · Whisper ·
+          MSAL · M365 SSO · PostgreSQL · pgvector
+        </p>
+      </article>
+
+      <!-- 3. 企業 Teams AI 助理 -->
+      <article class="border-border bg-card mt-5 rounded-lg border p-6">
+        <h3 class="text-xl font-semibold">企業 Teams AI 助理</h3>
+        <p class="mt-3 leading-relaxed">
+          讓同仁在 Microsoft Teams 內直接對 AI 助理發問，取得企業知識回覆。
+        </p>
+        <div class="border-border bg-muted/30 mt-3 rounded border-s-4 p-3 text-sm">
+          <p class="font-semibold">我的角色：接手同仁 PoC，補完核心功能</p>
+          <p class="text-muted-foreground mt-1">
+            原始 PoC（Jacky 同仁）僅完成 GUI 殼與 Teams 登入連線；
+            我接手後加上：Gemini AI 自動回覆、Teams 訊息監控、圖片辨識、
+            MSAL Token 持久化（不必每次重登）、聊天輪詢機制。
+          </p>
+        </div>
+        <p class="text-muted-foreground mt-3 font-mono text-xs">
+          Python · MSAL · Microsoft Graph API · Gemini API · Device Code Flow
+        </p>
+      </article>
+
+      <!-- 4. 多系統流程同步自動化平台 -->
+      <article class="border-border bg-card mt-5 rounded-lg border p-6">
+        <h3 class="text-xl font-semibold">多系統流程同步自動化平台</h3>
+        <p class="mt-3 leading-relaxed">
+          整合公司 BPM / ERP / PLM / Redmine / M365 / Teams / SharePoint，
+          把跨系統的人工資料搬運與排程任務全部自動化。
+        </p>
+        <ul class="mt-3 list-disc space-y-1 ps-5 text-sm leading-relaxed">
+          <li>BPM ↔ M365 員工資料每日同步</li>
+          <li>Redmine 專案週報 → Excel → SharePoint + 自動郵件通知</li>
+          <li>Teams 群組週報 — 抓對話 → Gemini AI 整理待辦清單 → 自動寄信</li>
+          <li>Redmine 每日新單推 Teams 群組（17:10 自動）</li>
+          <li>通用部每日 Redmine 報表（含主管待辦、優先關注）</li>
+          <li>太陽能電廠地址比對（下載台電 CSV 比對距離）</li>
+          <li>Feedback Webhook（外部建議事件 → Teams 通知）</li>
+          <li>統一 Web 介面管理所有排程任務與執行歷史</li>
+        </ul>
+        <p class="text-muted-foreground mt-3 font-mono text-xs">
+          Python · FastAPI · PostgreSQL · M365 Graph API · Gemini AI · Azure AD ·
+          Microsoft Teams API
+        </p>
+      </article>
+
+      <!-- 5. 弱點掃描管理平台 -->
+      <article class="border-border bg-card mt-5 rounded-lg border p-6">
+        <h3 class="text-xl font-semibold">弱點掃描管理平台</h3>
+        <p class="mt-3 leading-relaxed">
+          公司網站與雲端主機的自動化弱點掃描系統，整合多種掃描工具，
+          排程定期執行，提供 Web 介面管理排程、查看報告與追蹤弱點。
+        </p>
+        <p class="mt-2 text-sm leading-relaxed">
+          設計原則：網站只負責<strong>排程管理</strong>與<strong
+            >結果展示</strong
+          >，不直接執行掃描任務，避免網站故障影響排程執行。
+        </p>
+        <p class="text-muted-foreground mt-3 font-mono text-xs">
+          FastAPI · PostgreSQL · Semgrep · Trivy · OWASP ZAP · Nuclei · JWT ·
+          bcrypt · Bootstrap 5
+        </p>
+      </article>
+
+      <!-- 6. GitHub → GitLab 同步機制 -->
+      <article class="border-border bg-card mt-5 rounded-lg border p-6">
+        <h3 class="text-xl font-semibold">GitHub → GitLab 同步機制</h3>
+        <p class="mt-3 leading-relaxed">
+          公司 GitHub repo 程式碼自動同步到內部 GitLab，
+          同步完成後 <strong>觸發弱點掃描管理平台</strong> 的掃描排程。
+        </p>
+        <p class="text-muted-foreground mt-2 text-sm">
+          與「弱點掃描管理平台」組成一條完整 DevSecOps pipeline：
+          開發者 push GitHub → 自動同步 GitLab → 觸發掃描 → 報告回流。
+        </p>
+        <p class="text-muted-foreground mt-3 font-mono text-xs">
+          Python · GitHub API · GitLab API · Webhook · 排程
+        </p>
+      </article>
+
+      <!-- 7. 社交工程演練平台 -->
+      <article class="border-border bg-card mt-5 rounded-lg border p-6">
+        <div class="flex items-baseline justify-between gap-3">
+          <h3 class="text-xl font-semibold">社交工程演練平台</h3>
+          <span
+            class="bg-accent/10 text-accent shrink-0 rounded-full px-2 py-0.5 font-mono text-xs"
+          >
+            已用於企業資安稽核
+          </span>
+        </div>
+        <p class="mt-3 leading-relaxed">
+          建立制度化、可重複執行且具備量化成果的社交工程演練管理機制 ——
+          模擬釣魚攻擊測試員工資安意識，記錄與分析演練成效。
+        </p>
+        <ul class="mt-3 list-disc space-y-1 ps-5 text-sm leading-relaxed">
+          <li>降低人為資安風險</li>
+          <li>提升員工資安意識</li>
+          <li>作為資訊安全教育訓練與內外部稽核之佐證依據</li>
+        </ul>
+        <p class="text-muted-foreground mt-3 font-mono text-xs">
+          Python · FastAPI · 釣魚範本管理 · 行為追蹤 · 報表分析
+        </p>
+      </article>
+    </section>
+
+    <!-- ============ POC Projects ============ -->
+    <section id="poc-projects" class="border-border border-b pt-10 pb-10">
+      <h2 class="text-2xl font-semibold tracking-wide">POC Projects</h2>
+      <p class="text-muted-foreground mt-2 text-sm">概念驗證階段，部分仍在持續開發。</p>
+
+      <div class="mt-6 grid gap-5 sm:grid-cols-3">
+        <article class="border-border bg-card rounded-lg border p-5">
+          <h3 class="text-lg font-semibold">USB 存取監控系統</h3>
+          <p class="mt-2 text-sm leading-relaxed">
+            各分部公用電腦 USB 存取監控與中央報表。Server 收 heartbeat、稽核紀錄、
+            關鍵字管理、報表；Windows Client Agent 偵測 USB 插拔、掃描檔案內容、
+            斷線補傳。
+          </p>
+          <p class="text-muted-foreground mt-3 font-mono text-xs">
+            FastAPI · PostgreSQL · Windows Agent · SQLite
+          </p>
+        </article>
+
+        <article class="border-border bg-card rounded-lg border p-5">
+          <h3 class="text-lg font-semibold">
+            資安意識入口
+            <span class="text-muted-foreground text-xs font-normal">（開發中）</span>
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed">
+            員工資安意識培訓與測驗入口平台。整合教育訓練內容、線上測驗、
+            完訓追蹤、稽核佐證。
+          </p>
+          <p class="text-muted-foreground mt-3 font-mono text-xs">
+            FastAPI · PostgreSQL · Web Portal
+          </p>
+        </article>
+
+        <article class="border-border bg-card rounded-lg border p-5">
+          <h3 class="text-lg font-semibold">
+            多雲監控平台
+            <span class="text-muted-foreground text-xs font-normal">（開發中）</span>
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed">
+            多雲資源總覽、費用趨勢、稽核日誌、IAM 異動追蹤、資安監控、
+            備份快照健康狀態。整合 GCP / AWS，M365 OAuth 登入。
+          </p>
+          <p class="text-muted-foreground mt-3 font-mono text-xs">
+            Next.js 14 · FastAPI · M365 OAuth · GCP · AWS
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ Side Projects ============ -->
+    <section id="side-projects" class="pt-10 pb-12">
+      <h2 class="text-2xl font-semibold tracking-wide">Side Projects</h2>
+      <p class="text-muted-foreground mt-2 text-sm">企業外部的個人或合作專案。</p>
+
+      <div class="mt-6">
+        <article class="border-border bg-card rounded-lg border p-5">
+          <h3 class="text-lg font-semibold">
+            電商社群內容自動化
+            <span class="text-muted-foreground text-xs font-normal">（開發中）</span>
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed">
+            哈林運動（HALIN）電商社群內容自動化平台 ——
+            自動產出 Facebook / Instagram / Threads 三平台貼文，
+            管理規模 3 總部 + 47 分店 × 3 平台 = <strong>144 個頁面</strong>。
+          </p>
+          <p class="mt-2 text-sm leading-relaxed">
+            主版文案（Claude）→ 主版圖片（Gemini 3.1 Flash Image）→
+            主版影片（Veo 3.1 Fast, 9:16 + BGM）→ 跨平台改寫（FB / IG / Threads）
+            → 三平台手機預覽 → Meta Graph API 發佈。
+          </p>
+          <p class="text-muted-foreground mt-3 font-mono text-xs">
+            Claude Sonnet · Gemini Flash · Veo 3.1 · React 19 · Vite · Tailwind ·
+            FastAPI · PostgreSQL · Meta Graph API
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

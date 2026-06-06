@@ -1,0 +1,430 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Socials from "@/components/Socials.astro";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
+
+const locale = Astro.currentLocale ?? config.site.lang;
+const t = useTranslations(locale);
+const homePath = getRelativeLocaleUrl(locale, "");
+const projectsPath = getRelativeLocaleUrl(locale, "projects");
+const avatarSrc = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/assets/avatar.png`;
+---
+
+<Layout>
+  <Header />
+  <main
+    id="main-content"
+    data-layout="index"
+    data-home-path={homePath}
+    class="app-layout"
+  >
+    <!-- ============ HERO ============ -->
+    <section id="hero" class="border-border border-b pt-12 pb-16">
+      <div
+        class="grid items-start gap-10 md:grid-cols-12 md:gap-x-12 lg:gap-x-16"
+      >
+        <!-- Portrait column with masthead -->
+        <div class="md:col-span-4 lg:col-span-3">
+          <div class="text-accent mb-4 flex items-center gap-3 font-mono text-[11px] tracking-[0.18em] uppercase">
+            <span class="bg-accent inline-block h-px w-8"></span>
+            <span>Portfolio · 2026</span>
+          </div>
+          <img
+            src={avatarSrc}
+            alt="李金武 Jimmy Lee"
+            width="400"
+            height="400"
+            class="border-border bg-muted aspect-square w-full max-w-[280px] rounded-sm border object-cover grayscale-[15%] sm:max-w-[320px] md:max-w-none"
+          />
+        </div>
+
+        <!-- Identity column -->
+        <div class="md:col-span-8 lg:col-span-9">
+          <p class="text-accent font-mono text-[11px] tracking-[0.22em] uppercase">
+            觀察新機會
+            <span class="text-muted-foreground">·</span>
+            AI Application Engineer
+            <span class="text-muted-foreground">·</span>
+            Forward Deployed Engineer
+            <span class="text-muted-foreground">·</span>
+            AI Solutions Engineer
+          </p>
+          <h1 class="font-display mt-3 text-5xl leading-[1.02] font-medium tracking-tight sm:text-6xl lg:text-7xl">
+            李金武
+            <span class="text-accent italic">/</span>
+            <span class="italic">Jimmy</span> Lee
+          </h1>
+
+          <div class="mt-7 max-w-3xl space-y-4 text-[17px] leading-[1.75]">
+            <p>
+              擁有超過 30 年跨領域工作經驗,結合美工設計基礎、
+              11 年五星級飯店餐飲管理實務與 18 年資訊系統研發歷練,
+              近年積極投入 AI 應用研發與資訊安全導入。
+            </p>
+            <p>
+              自 2004 年起投入資訊系統開發與架構設計,熟悉 ERP、CRM、RPA
+              及 AI 應用系統的開發、導入與實作,具備前後端全端開發能力。
+            </p>
+            <p>
+              自 2022 年起於資策會從事中小企業數位轉型輔導,
+              參與多項政府計畫(邊緣雲、5G 元宇宙、智慧製造、流程優化),
+              協助客戶將需求轉化為具體可行的技術解決方案。
+            </p>
+            <p
+              class="border-accent text-foreground mt-4 border-l-2 pl-4 leading-relaxed"
+            >
+              自 2025 年起於阿波羅電力擔任
+              <strong class="font-semibold">資訊安全部經理</strong>,
+              負責內部 AI 應用導入與資安治理,
+              <span class="text-accent font-medium italic"
+                >專注於將用戶痛點需求轉為 AI 工具並實際落地。</span
+              >
+            </p>
+          </div>
+
+          <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a
+              href={projectsPath}
+              class="bg-foreground text-background hover:bg-accent inline-flex items-center gap-2 px-6 py-3.5 text-base font-medium transition-colors"
+            >
+              看完整作品介紹
+              <span aria-hidden="true">→</span>
+            </a>
+            <Socials />
+            <p class="text-muted-foreground text-sm">
+              企業內部 AI 落地或資安治理需求,歡迎留言。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 01 / EXPERIENCE ============ -->
+    <section id="experience" class="border-border border-b pt-16 pb-16">
+      <div class="grid gap-10 md:grid-cols-12 md:gap-x-12 lg:gap-x-16">
+        <div class="md:col-span-3">
+          <p class="text-accent font-mono text-[11px] tracking-[0.22em] uppercase">
+            §01
+          </p>
+          <h2 class="font-display mt-2 text-4xl leading-tight font-medium">
+            經歷
+          </h2>
+          <p class="text-muted-foreground mt-3 font-mono text-[11px] tracking-wider uppercase">
+            By recency
+          </p>
+        </div>
+
+        <div class="md:col-span-9">
+          <ol class="divide-border divide-y">
+            <li class="grid gap-4 py-8 first:pt-0 sm:grid-cols-[8rem_1fr] sm:gap-8">
+              <div>
+                <p class="font-display text-2xl leading-none font-medium">
+                  2025
+                </p>
+                <p class="text-muted-foreground mt-1 font-mono text-[11px] tracking-wider uppercase">
+                  Jun – Now
+                </p>
+              </div>
+              <div>
+                <p class="font-display text-xl font-medium">
+                  阿波羅電力
+                  <span class="text-muted-foreground italic">
+                    / Apollo Power
+                  </span>
+                </p>
+                <p class="text-foreground mt-1.5 text-base">
+                  資訊安全部經理 · 能源科技 · 全職
+                </p>
+                <p class="mt-3 max-w-2xl text-[17px] leading-[1.75]">
+                  主導內部 AI 落地與資安治理:
+                  自架 Ollama + Qwen / Whisper LLM stack、
+                  Microsoft Teams AI 助理、Edge AI iOS / Android、
+                  多系統流程同步、弱點掃描平台、GitHub→GitLab 同步、社交工程演練。
+                </p>
+                <p class="text-muted-foreground mt-3 font-mono text-[13px] tracking-wide">
+                  AI · 軟體開發 · 應用規劃 · Python · 資訊安全
+                </p>
+              </div>
+            </li>
+
+            <li class="grid gap-4 py-8 sm:grid-cols-[8rem_1fr] sm:gap-8">
+              <div>
+                <p class="font-display text-2xl leading-none font-medium">
+                  2013<span class="text-muted-foreground">–25</span>
+                </p>
+                <p class="text-muted-foreground mt-1 font-mono text-[11px] tracking-wider uppercase">
+                  12 yrs 2 mos
+                </p>
+              </div>
+              <div>
+                <p class="font-display text-xl font-medium">
+                  資訊工業策進會
+                  <span class="text-muted-foreground italic">/ III</span>
+                </p>
+                <p class="text-foreground mt-1.5 text-base">
+                  技術經理 · 副工程師 → 研發經理 → 技術經理
+                </p>
+                <div class="mt-3 max-w-2xl space-y-3 text-[17px] leading-[1.75]">
+                  <p>
+                    <strong class="font-semibold">
+                      2022 – 2025 數位轉型輔導 ·
+                    </strong>
+                    主導政府計畫(下世代邊緣雲、5G、智慧製造、生活服務業、新創賦能中小企業),
+                    從需求診斷、方案規劃到執行督導全程參與。
+                  </p>
+                  <p>
+                    <strong class="font-semibold">
+                      2013 – 2021 EMS 與 RPA / AI 研發 ·
+                    </strong>
+                    EMS 平台導入 50+ 家企業,主導 8 項 RPA / AI 落地專案
+                    (製造訂單、化工訂單、紡織訂單、iOAS 電商、庫存預測 AI、供應鏈資安),
+                    累計帶入 710 萬營收貢獻。
+                  </p>
+                </div>
+              </div>
+            </li>
+
+            <li class="grid gap-4 py-8 sm:grid-cols-[8rem_1fr] sm:gap-8">
+              <div>
+                <p class="font-display text-2xl leading-none font-medium">
+                  2009<span class="text-muted-foreground">–13</span>
+                </p>
+                <p class="text-muted-foreground mt-1 font-mono text-[11px] tracking-wider uppercase">
+                  4 yrs 2 mos
+                </p>
+              </div>
+              <div>
+                <p class="font-display text-xl font-medium">惟昌企業</p>
+                <p class="text-foreground mt-1.5 text-base">
+                  資深工程師 · 照明設備製造
+                </p>
+                <p class="mt-3 max-w-2xl text-[17px] leading-[1.75]">
+                  ERP / CRM 系統研發、公司網站、LED 流明檢測機台自動化測試程式,
+                  成功導入台達電,協助增加 260 萬營收。
+                </p>
+                <p class="text-muted-foreground mt-3 font-mono text-[13px] tracking-wide">
+                  Struts · Hibernate · Spring · MSSQL · VB6 · iReport
+                </p>
+              </div>
+            </li>
+
+            <li class="grid gap-4 py-8 sm:grid-cols-[8rem_1fr] sm:gap-8">
+              <div>
+                <p class="font-display text-2xl leading-none font-medium">
+                  2008<span class="text-muted-foreground">–09</span>
+                </p>
+                <p class="text-muted-foreground mt-1 font-mono text-[11px] tracking-wider uppercase">
+                  1 yr 1 mo
+                </p>
+              </div>
+              <div>
+                <p class="font-display text-xl font-medium">新儀科技</p>
+                <p class="text-foreground mt-1.5 text-base">系統分析師</p>
+                <p class="mt-3 max-w-2xl text-[17px] leading-[1.75]">
+                  Web & AP Prototype UI 與架構設計;
+                  ERP(人資、進銷存、票據、稅務、總帳、生管)及
+                  POS(烘焙、餐飲、連鎖)系統分析。
+                </p>
+              </div>
+            </li>
+
+            <li class="grid gap-4 py-8 sm:grid-cols-[8rem_1fr] sm:gap-8">
+              <div>
+                <p class="font-display text-2xl leading-none font-medium">
+                  2006<span class="text-muted-foreground">–07</span>
+                </p>
+                <p class="text-muted-foreground mt-1 font-mono text-[11px] tracking-wider uppercase">
+                  1 yr 9 mos
+                </p>
+              </div>
+              <div>
+                <p class="font-display text-xl font-medium">
+                  行政院衛生署嘉南療養院
+                </p>
+                <p class="text-foreground mt-1.5 text-base">資訊分析師</p>
+                <p class="mt-3 max-w-2xl text-[17px] leading-[1.75]">
+                  全院資訊教育訓練、機房 Server 管理、AD 帳號建置與管理、
+                  資安管控與防毒、SQL Server 維護。
+                </p>
+              </div>
+            </li>
+
+            <li class="grid gap-4 py-8 last:pb-0 sm:grid-cols-[8rem_1fr] sm:gap-8">
+              <div>
+                <p class="font-display text-2xl leading-none font-medium">
+                  2004<span class="text-muted-foreground">–06</span>
+                </p>
+                <p class="text-muted-foreground mt-1 font-mono text-[11px] tracking-wider uppercase">
+                  2 yrs 1 mo
+                </p>
+              </div>
+              <div>
+                <p class="font-display text-xl font-medium">星動科技</p>
+                <p class="text-foreground mt-1.5 text-base">軟體工程師</p>
+                <p class="mt-3 max-w-2xl text-[17px] leading-[1.75]">
+                  Struts Framework 開發物流與採購系統;
+                  Crystal-Clear 報表開發、CVS 版本控制、伺服器管理。
+                </p>
+              </div>
+            </li>
+          </ol>
+
+          <p
+            class="text-muted-foreground border-border mt-8 border-t pt-6 text-sm leading-relaxed italic"
+          >
+            ✶ 2000 – 2011 期間並有 11 年五星級飯店餐飲(凱悅、遠東)
+            與連鎖門市管理經驗,累積跨部門溝通、SOP 設計、新人訓練能力。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 / TECHNOLOGY ============ -->
+    <section id="skills" class="border-border border-b pt-16 pb-16">
+      <div class="grid gap-10 md:grid-cols-12 md:gap-x-12 lg:gap-x-16">
+        <div class="md:col-span-3">
+          <p class="text-accent font-mono text-[11px] tracking-[0.22em] uppercase">
+            §02
+          </p>
+          <h2 class="font-display mt-2 text-4xl leading-tight font-medium">
+            技術
+          </h2>
+          <p class="text-muted-foreground mt-3 font-mono text-[11px] tracking-wider uppercase">
+            Daily stack
+          </p>
+        </div>
+
+        <div class="md:col-span-9">
+          <div class="divide-border divide-y">
+            <div class="grid gap-3 py-5 first:pt-0 sm:grid-cols-[10rem_1fr]">
+              <p class="font-display text-lg font-medium">AI / LLM</p>
+              <p
+                class="text-muted-foreground font-mono text-base leading-[1.75]"
+              >
+                Ollama · Qwen3.5 · Qwen3-VL · Whisper · bge-m3 · RAG · Function Calling · Embeddings
+              </p>
+            </div>
+            <div class="grid gap-3 py-5 sm:grid-cols-[10rem_1fr]">
+              <p class="font-display text-lg font-medium">Backend</p>
+              <p
+                class="text-muted-foreground font-mono text-base leading-[1.75]"
+              >
+                Python · FastAPI · Flask · Java · SpringBoot · Tomcat
+              </p>
+            </div>
+            <div class="grid gap-3 py-5 sm:grid-cols-[10rem_1fr]">
+              <p class="font-display text-lg font-medium">Mobile / Edge</p>
+              <p
+                class="text-muted-foreground font-mono text-base leading-[1.75]"
+              >
+                Swift · SwiftUI · CoreML · Flutter · 裝置端推論
+              </p>
+            </div>
+            <div class="grid gap-3 py-5 sm:grid-cols-[10rem_1fr]">
+              <p class="font-display text-lg font-medium">Frontend</p>
+              <p
+                class="text-muted-foreground font-mono text-base leading-[1.75]"
+              >
+                React · Vue · TailwindCSS · Astro · Vite · jQuery
+              </p>
+            </div>
+            <div class="grid gap-3 py-5 sm:grid-cols-[10rem_1fr]">
+              <p class="font-display text-lg font-medium">Data</p>
+              <p
+                class="text-muted-foreground font-mono text-base leading-[1.75]"
+              >
+                PostgreSQL · MSSQL · Oracle · MySQL · Vector DB
+              </p>
+            </div>
+            <div class="grid gap-3 py-5 last:pb-0 sm:grid-cols-[10rem_1fr]">
+              <p class="font-display text-lg font-medium">Infra & Security</p>
+              <p
+                class="text-muted-foreground font-mono text-base leading-[1.75]"
+              >
+                Docker · Self-hosted GPU · SSH · Microsoft Graph · MSAL · ISO 27001
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 / EDUCATION ============ -->
+    <section id="education" class="pt-16 pb-20">
+      <div class="grid gap-10 md:grid-cols-12 md:gap-x-12 lg:gap-x-16">
+        <div class="md:col-span-3">
+          <p class="text-accent font-mono text-[11px] tracking-[0.22em] uppercase">
+            §03
+          </p>
+          <h2 class="font-display mt-2 text-4xl leading-tight font-medium">
+            學歷 & 認證
+          </h2>
+        </div>
+
+        <div class="md:col-span-9 space-y-8">
+          <div class="divide-border divide-y">
+            <div class="grid gap-3 py-5 first:pt-0 sm:grid-cols-[8rem_1fr]">
+              <p class="font-display text-2xl leading-none font-medium">
+                2022<span class="text-muted-foreground">–24</span>
+              </p>
+              <div>
+                <p class="font-display text-xl font-medium">
+                  國立台灣科技大學
+                </p>
+                <p class="text-muted-foreground mt-1.5 text-base">
+                  高階科技研發碩士專班(EMRD)· 碩士
+                </p>
+              </div>
+            </div>
+            <div class="grid gap-3 py-5 sm:grid-cols-[8rem_1fr]">
+              <p class="font-display text-2xl leading-none font-medium">
+                2000<span class="text-muted-foreground">–04</span>
+              </p>
+              <div>
+                <p class="font-display text-xl font-medium">中國文化大學</p>
+                <p class="text-muted-foreground mt-1.5 text-base">
+                  資訊科學 · 學士
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid gap-6 sm:grid-cols-2">
+            <div>
+              <p class="text-accent font-mono text-[11px] tracking-[0.2em] uppercase">
+                Credentials
+              </p>
+              <p class="mt-2 text-base leading-[1.75]">
+                ISO 27001 ISMS Lead Auditor · OCUP / UML · TOEIC 670
+              </p>
+            </div>
+            <div>
+              <p class="text-accent font-mono text-[11px] tracking-[0.2em] uppercase">
+                Languages
+              </p>
+              <p class="mt-2 text-base leading-[1.75]">
+                中文(母語)· 英文(中等)· 台語(精通)· 客語(略懂)
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const indexLayout = (document.querySelector("#main-content") as HTMLElement)
+      ?.dataset;
+    const baseRoot = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+    if (indexLayout?.layout) {
+      sessionStorage.setItem("backUrl", indexLayout.homePath ?? baseRoot);
+    }
+  });
+</script>
